@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الموسوعة الشاملة: الأنظمة الافتراضية والحاويات</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top glass-nav">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="#">
+                <i class="bi bi-cpu-fill me-2"></i>OS Concepts <span class="text-secondary">Ch.18</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#history">التاريخ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#core">كيف تعمل؟</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#vms">الأنواع</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">المميزات</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#containers">الحاويات</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section d-flex align-items-center text-center">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 fade-up">
+                    <span
+                        class="badge rounded-pill bg-primary bg-opacity-25 text-primary mb-3 px-3 py-2 border border-primary">
+                        الفصل الثامن عشر: الأنظمة الافتراضية
+                    </span>
+                    <h1 class="display-1 fw-black mb-4 gradient-text">
+                        رحلة من <span class="text-stroke">Hardware</span><br>إلى <span class="text-primary">Cloud
+                            Native</span>
+                    </h1>
+
+                    <div class="mb-5 fade-up">
+                        <img src="images/hero_virtualization_1764701806577.png" alt="Virtualization Abstract Art"
+                            class="img-fluid rounded-4 shadow-lg glow-effect" style="max-height: 400px; width: auto;">
+                    </div>
+
+                    <p class="lead text-secondary mb-5 mx-auto" style="max-width: 700px;">
+                        "كل مشكلة في علوم الحاسب يمكن حلها بإضافة طبقة جديدة من التجريد (Indirection)."
+                        <br><small class="text-muted">- ديفيد ويلر</small>
+                    </p>
+                    <div class="d-flex gap-3 justify-content-center mb-5">
+                        <a href="#core" class="btn btn-primary btn-lg px-5 rounded-pill fw-bold glow-effect">كيف
+                            تعمل؟</a>
+                        <a href="#comparison"
+                            class="btn btn-outline-light btn-lg px-5 rounded-pill fw-bold">المقارنة</a>
+                    </div>
+                    <div class="hero-image-container fade-up" style="transition-delay: 0.2s;">
+                        <img src="images/hero.png" alt="Virtualization Abstract Art"
+                            class="img-fluid rounded-4 shadow-lg border border-white border-opacity-50"
+                            style="max-height: 500px; width: auto;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section id="history" class="py-5">
+        <div class="container py-5">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 fade-right">
+                    <h2 class="fw-bold mb-4"><span class="text-primary">#</span> التاريخ والتطور</h2>
+                    <p class="text-secondary mb-4">
+                        بدأت القصة عام 1972 مع نظام <strong>IBM VM/370</strong>. الهدف كان تقسيم الـ Mainframe العملاق.
+                        وضعت IBM ثلاثة شروط للـ Virtualization لا تزال سارية حتى اليوم:
+                    </p>
+                    <ul class="list-unstyled text-secondary">
+                        <li class="mb-2"><i class="bi bi-check2-circle text-primary me-2"></i><strong>Fidelity
+                                (الدقة):</strong> البيئة الافتراضية تطابق الأصلية تماماً.</li>
+                        <li class="mb-2"><i class="bi bi-speedometer2 text-primary me-2"></i><strong>Performance
+                                (الأداء):</strong> انخفاض طفيف جداً في السرعة.</li>
+                        <li class="mb-2"><i class="bi bi-shield-check text-primary me-2"></i><strong>Safety
+                                (الأمان):</strong> الـ VMM يتحكم بالكامل في الموارد.</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6 fade-left">
+                    <div class="visual-card p-0 overflow-hidden">
+                        <img src="images/history_mainframe_1764772612693.png" alt="History of Virtualization"
+                            class="img-fluid w-100 h-100 object-fit-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Core: Building Blocks -->
+    <section id="core" class="py-5 bg-dark-subtle">
+        <div class="container py-5">
+            <div class="text-center mb-5 fade-up">
+                <h2 class="fw-bold">كيف تعمل؟ <span class="text-primary">(Building Blocks)</span></h2>
+                <p class="text-secondary">التحدي الأكبر: كيف نجعل نظام التشغيل يظن أنه يملك الهاردوير، بينما هو لا
+                    يملكه؟</p>
+            </div>
+
+            <ul class="nav nav-pills mb-4 justify-content-center fade-up" id="pills-tab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active rounded-pill px-4" id="pills-trap-tab" data-bs-toggle="pill"
+                        data-bs-target="#pills-trap" type="button" role="tab">Trap-and-Emulate</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link rounded-pill px-4" id="pills-binary-tab" data-bs-toggle="pill"
+                        data-bs-target="#pills-binary" type="button" role="tab">Binary Translation</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link rounded-pill px-4" id="pills-hw-tab" data-bs-toggle="pill"
+                        data-bs-target="#pills-hw" type="button" role="tab">Hardware Assist</button>
+                </li>
+            </ul>
+
+            <div class="tab-content fade-up" id="pills-tabContent">
+                <!-- Trap and Emulate -->
+                <div class="tab-pane fade show active" id="pills-trap" role="tabpanel">
+                    <div class="card glass-card border-0">
+                        <div class="card-body p-5">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <h3 class="fw-bold text-warning mb-3"><i
+                                            class="bi bi-exclamation-triangle-fill me-2"></i>Trap-and-Emulate</h3>
+                                    <p class="text-secondary">
+                                        عندما يحاول النظام الضيف (Guest) تنفيذ أمر حساس (Privileged Instruction)، يحدث
+                                        خطأ (Trap) لأن النظام في الحقيقة يعمل في وضع المستخدم (User Mode).
+                                        <br><br>
+                                        يلتقط الـ Hypervisor هذا الخطأ، ويقوم بتنفيذ الأمر نيابة عن الضيف (Emulate)، ثم
+                                        يعيد التحكم له.
+                                    </p>
+                                </div>
+                                <div class="col-md-4 text-center">
+                                    <i class="bi bi-arrow-repeat fs-1 text-warning"></i>
+                                    <p class="small text-muted mt-2">بطيء قليلاً بسبب كثرة التوقفات (Traps)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Binary Translation -->
+                <div class="tab-pane fade" id="pills-binary" role="tabpanel">
+                    <div class="card glass-card border-0">
+                        <div class="card-body p-5">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <h3 class="fw-bold text-info mb-3"><i class="bi bi-translate me-2"></i>Binary
+                                        Translation</h3>
+                                    <p class="text-secondary">
+                                        بعض المعالجات القديمة (x86) لم تكن تدعم الـ Virtualization جيداً.
+                                        <br><br>
+                                        الحل الذي ابتكرته <strong>VMware</strong>: قراءة كود الضيف "أثناء التشغيل"،
+                                        واستبدال الأوامر الحساسة بأكواد آمنة قبل تنفيذها.
+                                        يتم تخزين الترجمة في (Cache) لزيادة السرعة.
+                                    </p>
+                                </div>
+                                <div class="col-md-4 text-center">
+                                    <i class="bi bi-code-slash fs-1 text-info"></i>
+                                    <p class="small text-muted mt-2">حل عبقري لمشاكل الهاردوير القديم</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hardware Assist -->
+                <div class="tab-pane fade" id="pills-hw" role="tabpanel">
+                    <div class="card glass-card border-0">
+                        <div class="card-body p-5">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <h3 class="fw-bold text-success mb-3"><i class="bi bi-cpu-fill me-2"></i>Hardware
+                                        Assistance</h3>
+                                    <p class="text-secondary">
+                                        المعالجات الحديثة (Intel VT-x, AMD-V) أضافت وضعاً جديداً للتشغيل.
+                                        <br><br>
+                                        أصبح الـ CPU يدعم وضع "الضيف" (Guest Mode) ووضع "المضيف" (Host Mode).
+                                        الآن، الضيف يعمل مباشرة على المعالج بسرعة فائقة دون الحاجة لترجمة الأكواد!
+                                    </p>
+                                </div>
+                                <div class="col-md-4 text-center">
+                                    <i class="bi bi-lightning-charge-fill fs-1 text-success"></i>
+                                    <p class="small text-muted mt-2">السرعة القصوى (Native Speed)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VM Types Section -->
+    <section id="vms" class="py-5">
+        <div class="container py-5">
+            <div class="text-center mb-5 fade-up">
+                <h2 class="fw-bold">أنواع الـ Hypervisors</h2>
+            </div>
+            <div class="row g-4">
+                <!-- Type 0 -->
+                <div class="col-md-4 fade-up">
+                    <div class="card h-100 glass-card">
+                        <div class="card-body p-4">
+                            <h4 class="text-primary fw-bold">Type 0</h4>
+                            <span class="badge bg-primary mb-2">Hardware-based</span>
+                            <p class="text-secondary small">مدمج في الهاردوير (Firmware). يستخدم في الـ Mainframes
+                                لتقسيم السيرفر إلى أجزاء (Partitions).</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Type 1 -->
+                <div class="col-md-4 fade-up" style="transition-delay: 0.1s">
+                    <div class="card h-100 glass-card border-primary">
+                        <div class="card-body p-4">
+                            <h4 class="text-primary fw-bold">Type 1</h4>
+                            <span class="badge bg-primary mb-2">Bare-Metal</span>
+                            <p class="text-secondary small">نظام تشغيل متخصص (مثل ESXi). يعمل مباشرة على الحديد. هو
+                                الأفضل للسيرفرات (Data Centers).</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Type 2 -->
+                <div class="col-md-4 fade-up" style="transition-delay: 0.2s">
+                    <div class="card h-100 glass-card">
+                        <div class="card-body p-4">
+                            <h4 class="text-primary fw-bold">Type 2</h4>
+                            <span class="badge bg-primary mb-2">Hosted</span>
+                            <p class="text-secondary small">تطبيق عادي (مثل VirtualBox) يعمل فوق Windows أو macOS. ممتاز
+                                للتعلم والتجربة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advanced Features (Memory & Migration) -->
+    <section id="features" class="py-5 bg-dark-subtle">
+        <div class="container py-5">
+            <h2 class="fw-bold mb-5 text-center fade-up">سحر الإدارة <span class="text-info">(Advanced Features)</span>
+            </h2>
+
+            <div class="row g-5">
+                <!-- Memory Management -->
+                <div class="col-lg-6 fade-right">
+                    <div class="card glass-card h-100">
+                        <div class="card-header bg-transparent border-bottom border-secondary">
+                            <h4 class="fw-bold m-0"><i class="bi bi-memory me-2 text-info"></i>إدارة الذاكرة (Memory)
+                            </h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="accordion accordion-flush" id="memoryAccordion">
+                                <div class="accordion-item bg-transparent">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button collapsed bg-transparent fw-bold" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#mem1">
+                                            Overcommitment (الخداع المشروع)
+                                        </button>
+                                    </h2>
+                                    <div id="mem1" class="accordion-collapse collapse"
+                                        data-bs-parent="#memoryAccordion">
+                                        <div class="accordion-body text-secondary">
+                                            يمكن للـ Hypervisor إيهام الأنظمة بأن لديها ذاكرة (RAM) أكثر مما هو موجود
+                                            فعلياً في الجهاز!
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item bg-transparent">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button collapsed bg-transparent fw-bold" type="button"
+                                            data-bs-toggle="collapse" data-bs-target="#mem2">
+                                            Ballooning (البالون)
+                                        </button>
+                                    </h2>
+                                    <div id="mem2" class="accordion-collapse collapse"
+                                        data-bs-parent="#memoryAccordion">
+                                        <div class="accordion-body text-secondary">
+                                            تقنية ذكية: يزرع الـ Hypervisor برنامجاً صغيراً (Balloon Driver) داخل الضيف.
+                                            عندما يحتاج الـ Hypervisor للذاكرة، يطلب من "البالون" أن ينتفخ ويحجز ذاكرة
+                                            من الضيف، ثم يعطيها لنظام آخر!
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Migration -->
+                <div class="col-lg-6 fade-left">
+                    <div class="card glass-card h-100">
+                        <div class="card-header bg-transparent border-bottom border-secondary">
+                            <h4 class="fw-bold m-0"><i class="bi bi-truck me-2 text-success"></i>Live Migration</h4>
+                        </div>
+                        <div class="card-body">
+                            <p class="text-secondary">
+                                القدرة على نقل نظام تشغيل كامل وهو <strong>يعمل</strong> من سيرفر إلى آخر دون أن يشعر
+                                المستخدم!
+                            </p>
+                            <ol class="text-secondary small">
+                                <li class="mb-2">نسخ الذاكرة (Read-only pages) للسيرفر الجديد.</li>
+                                <li class="mb-2">نسخ التغييرات (Dirty pages) بشكل متكرر.</li>
+                                <li>إيقاف لحظي (جزء من الثانية) للنقل النهائي.</li>
+                            </ol>
+                            <div class="alert alert-success bg-opacity-10 border-success text-success small">
+                                <i class="bi bi-check-circle me-1"></i> مفيد جداً للصيانة وتوزيع الأحمال.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Other Types -->
+    <section class="py-5">
+        <div class="container">
+            <h3 class="fw-bold mb-4 fade-up">أنواع أخرى من الـ Virtualization</h3>
+            <div class="row g-4">
+                <div class="col-md-4 fade-up">
+                    <div class="p-3 border border-secondary rounded glass-card">
+                        <h5 class="text-warning">Paravirtualization</h5>
+                        <p class="text-secondary small mb-0">
+                            تعديل نظام التشغيل الضيف ليعرف أنه "افتراضي" ويتعاون مع الـ Hypervisor.
+                            <br><strong>مثال:</strong> Xen (سابقاً).
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-up" style="transition-delay: 0.1s">
+                    <div class="p-3 border border-secondary rounded glass-card">
+                        <h5 class="text-info">Emulation</h5>
+                        <p class="text-secondary small mb-0">
+                            محاكاة معالج مختلف تماماً (مثلاً تشغيل لعبة PlayStation على PC). بطيء جداً لكنه مرن.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4 fade-up" style="transition-delay: 0.2s">
+                    <div class="p-3 border border-secondary rounded glass-card">
+                        <h5 class="text-danger">Application (JVM)</h5>
+                        <p class="text-secondary small mb-0">
+                            جهاز افتراضي للبرامج (مثل Java Virtual Machine). يكتب الكود مرة واحدة ويعمل في أي مكان.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Containers Section -->
+    <section id="containers" class="py-5 bg-dark-subtle">
+        <div class="container py-5">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5 order-lg-2 fade-left">
+                    <h2 class="fw-bold mb-4">الحاويات <span class="text-info">(Containers)</span></h2>
+                    <p class="text-secondary mb-4">
+                        بدلاً من تكرار نظام التشغيل بالكامل، الحاويات تتشارك <span class="en-term">Kernel</span> المضيف.
+                    </p>
+
+                    <div class="accordion" id="containerTech">
+                        <div class="accordion-item glass-card mb-3">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed bg-transparent fw-bold" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#tech1">
+                                    <i class="bi bi-eye-slash-fill text-info me-2"></i> Namespaces (العزل)
+                                </button>
+                            </h2>
+                            <div id="tech1" class="accordion-collapse collapse" data-bs-parent="#containerTech">
+                                <div class="accordion-body text-secondary">
+                                    تجعل كل حاوية "ترى" فقط ملفاتها وعملياتها الخاصة. عزل بصري كامل.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item glass-card mb-3">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed bg-transparent fw-bold" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#tech2">
+                                    <i class="bi bi-speedometer2 text-info me-2"></i> Cgroups (الموارد)
+                                </button>
+                            </h2>
+                            <div id="tech2" class="accordion-collapse collapse" data-bs-parent="#containerTech">
+                                <div class="accordion-body text-secondary">
+                                    تحدد كمية الرام والمعالج المسموح للحاوية باستهلاكها.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7 order-lg-1 fade-right">
+                    <div class="visual-card p-0 overflow-hidden">
+                        <img src="images/vm_vs_containers_comparison_1764772667965.png"
+                            alt="VM vs Containers Comparison" class="img-fluid w-100 h-100 object-fit-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Code Comparison -->
+    <section class="py-5 bg-dark-subtle">
+        <div class="container py-5">
+            <h2 class="text-center fw-bold mb-5 fade-up">المبرمجون يفضلون الحاويات.. لماذا؟</h2>
+            <div class="row g-4">
+                <div class="col-lg-6 fade-right">
+                    <div class="card glass-card h-100">
+                        <div
+                            class="card-header bg-transparent border-bottom border-secondary d-flex justify-content-between align-items-center">
+                            <span class="fw-bold text-primary">Virtual Machine (Vagrantfile)</span>
+                            <span class="badge bg-secondary">Infrastructure</span>
+                        </div>
+                        <div class="card-body font-monospace small"
+                            style="direction: ltr; background: #1e293b; color: #e2e8f0; border-radius: 0 0 16px 16px;">
+                            <span style="color: #f472b6">Vagrant</span>.configure("2") <span
+                                style="color: #f472b6">do</span> |config|<br>
+                            &nbsp;&nbsp;config.vm.box = "ubuntu/bionic64"<br>
+                            &nbsp;&nbsp;config.vm.provider "virtualbox" <span style="color: #f472b6">do</span> |vb|<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;vb.memory = "1024"<br>
+                            &nbsp;&nbsp;<span style="color: #f472b6">end</span><br>
+                            &nbsp;&nbsp;config.vm.provision "shell", inline: "apt-get update"<br>
+                            <span style="color: #f472b6">end</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 fade-left">
+                    <div class="card glass-card h-100 border-info">
+                        <div
+                            class="card-header bg-transparent border-bottom border-secondary d-flex justify-content-between align-items-center">
+                            <span class="fw-bold text-info">Container (Dockerfile)</span>
+                            <span class="badge bg-info">Code</span>
+                        </div>
+                        <div class="card-body font-monospace small"
+                            style="direction: ltr; background: #0f172a; color: #e2e8f0; border-radius: 0 0 16px 16px;">
+                            <span style="color: #38bdf8">FROM</span> node:18-alpine<br>
+                            <span style="color: #38bdf8">WORKDIR</span> /app<br>
+                            <span style="color: #38bdf8">COPY</span> . .<br>
+                            <span style="color: #38bdf8">RUN</span> npm install<br>
+                            <span style="color: #38bdf8">CMD</span> ["npm", "start"]
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section id="comparison" class="py-5">
+        <div class="container py-5">
+            <h2 class="text-center fw-bold mb-5 fade-up">المقارنة الشاملة</h2>
+            <div class="table-responsive fade-up">
+                <table class="table table-hover table-bordered border-secondary align-middle text-center shadow-lg">
+                    <thead class="bg-primary text-white">
+                        <tr>
+                            <th class="py-3">الميزة</th>
+                            <th class="py-3 text-primary">Virtual Machines</th>
+                            <th class="py-3 text-info">Containers</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fw-bold">نظام التشغيل</td>
+                            <td>كامل ومستقل (Heavy)</td>
+                            <td>مشترك (Lightweight)</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">الحجم</td>
+                            <td>جيجابايت (GB)</td>
+                            <td>ميجابايت (MB)</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">وقت التشغيل</td>
+                            <td>دقائق 🐢</td>
+                            <td>ثواني 🐇</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold">العزل (Isolation)</td>
+                            <td class="text-success">قوي جداً (Hardware Level)</td>
+                            <td class="text-warning">جيد (Process Level)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Performance Charts -->
+            <div class="row mt-5 g-4 fade-up">
+                <div class="col-md-6">
+                    <h5 class="fw-bold mb-3">وقت التشغيل (Boot Time)</h5>
+                    <div class="mb-2 d-flex justify-content-between small text-secondary">
+                        <span>VM (Minutes)</span>
+                        <span>Container (Seconds)</span>
+                    </div>
+                    <div class="progress" style="height: 25px; background: rgba(0,0,0,0.1);">
+                        <div class="progress-bar bg-primary" role="progressbar" style="width: 85%" aria-valuenow="85"
+                            aria-valuemin="0" aria-valuemax="100">VM</div>
+                        <div class="progress-bar bg-info" role="progressbar" style="width: 15%" aria-valuenow="15"
+                            aria-valuemin="0" aria-valuemax="100">Container</div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="fw-bold mb-3">حجم الصورة (Image Size)</h5>
+                    <div class="d-flex align-items-center justify-content-center gap-4">
+                        <div class="text-center">
+                            <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white fw-bold shadow"
+                                style="width: 120px; height: 120px;">
+                                2 GB
+                            </div>
+                            <p class="mt-2 small fw-bold">VM</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="rounded-circle bg-info d-flex align-items-center justify-content-center text-white fw-bold shadow"
+                                style="width: 40px; height: 40px;">
+                                MB
+                            </div>
+                            <p class="mt-2 small fw-bold">Container</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" class="py-5">
+        <div class="container py-5">
+            <div class="text-center mb-5 fade-up">
+                <h2 class="fw-bold">اختبر معلوماتك! 🧠</h2>
+                <p class="text-secondary">هل استوعبت الفصل 18 جيداً؟</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8 fade-up">
+                    <div class="card glass-card border-0">
+                        <div class="card-body p-5">
+                            <div id="quiz-container">
+                                <!-- Question 1 -->
+                                <div class="quiz-question mb-4">
+                                    <h5 class="fw-bold mb-3">1. ما هو الـ Hypervisor الذي يعمل مباشرة على الهاردوير؟
+                                    </h5>
+                                    <div class="d-grid gap-2">
+                                        <button class="btn btn-outline-secondary text-start quiz-btn"
+                                            onclick="checkAnswer(this, false)">Type 2 (Hosted)</button>
+                                        <button class="btn btn-outline-secondary text-start quiz-btn"
+                                            onclick="checkAnswer(this, true)">Type 1 (Bare-Metal)</button>
+                                        <button class="btn btn-outline-secondary text-start quiz-btn"
+                                            onclick="checkAnswer(this, false)">Type 0 (Firmware)</button>
+                                    </div>
+                                </div>
+                                <!-- Question 2 -->
+                                <div class="quiz-question mb-4">
+                                    <h5 class="fw-bold mb-3">2. ما التقنية التي تستخدمها الحاويات للعزل؟</h5>
+                                    <div class="d-grid gap-2">
+                                        <button class="btn btn-outline-secondary text-start quiz-btn"
+                                            onclick="checkAnswer(this, true)">Namespaces</button>
+                                        <button class="btn btn-outline-secondary text-start quiz-btn"
+                                            onclick="checkAnswer(this, false)">Hyperthreading</button>
+                                        <button class="btn btn-outline-secondary text-start quiz-btn"
+                                            onclick="checkAnswer(this, false)">Binary Translation</button>
+                                    </div>
+                                </div>
+                                <!-- Question 3 -->
+                                <div class="quiz-question">
+                                    <h5 class="fw-bold mb-3">3. ماذا نستخدم لاستعادة الذاكرة من الـ VM؟</h5>
+                                    <div class="d-grid gap-2">
+                                        <button class="btn btn-outline-secondary text-start quiz-btn"
+                                            onclick="checkAnswer(this, false)">Live Migration</button>
+                                        <button class="btn btn-outline-secondary text-start quiz-btn"
+                                            onclick="checkAnswer(this, false)">Snapshots</button>
+                                        <button class="btn btn-outline-secondary text-start quiz-btn"
+                                            onclick="checkAnswer(this, true)">Ballooning</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="quiz-result" class="text-center mt-4 d-none">
+                                <h3 class="fw-bold text-primary">النتيجة: <span id="score">0</span>/3</h3>
+                                <p id="feedback-msg" class="text-secondary"></p>
+                                <button class="btn btn-primary rounded-pill px-4 mt-2" onclick="resetQuiz()">إعادة
+                                    الاختبار</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-4 text-center border-top border-secondary">
+        <p class="text-secondary mb-0">Operating System Concepts - 10th Edition</p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>
